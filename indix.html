@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Xiano | Job Application</title>
+    <style>
+        :root {
+            --primary-color: #0d4b75; /* الأزرق الداكن للشركة */
+            --secondary-color: #17a2b8; /* الأزرق الفاتح/التركواز */
+            --bg-color: #f4f7f9;
+            --text-color: #333;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            max-width: 650px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .form-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background-color: #fafafa;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--secondary-color);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(23, 162, 184, 0.1);
+            outline: none;
+        }
+
+        .file-upload {
+            position: relative;
+            border: 2px dashed #ccc;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+            background: #fafafa;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary-color);
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .file-upload span {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .btn-submit {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            width: 100%;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.1s ease;
+        }
+
+        .btn-submit:hover {
+            background: #0a3a5c;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            color: #777;
+            border-top: 1px solid #eee;
+        }
+
+        /* للموبايل والأجهزة الصغيرة */
+        @media (max-width: 500px) {
+            .form-group.row {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- رأس الصفحة -->
+    <div class="header">
+        <h1>XIANO</h1>
+        <p>Shaping the digital landscape since 1990. Join our elite team.</p>
+    </div>
+
+    <!-- استمارة التقديم -->
+    <form class="form-body" action="#" method="POST" enctype="multipart/form-data">
+        
+        <!-- الاسم بالكامل -->
+        <div class="form-group">
+            <label for="fullname">Full Name *</label>
+            <input type="text" id="fullname" name="fullname" placeholder="John Doe" required>
+        </div>
+
+        <!-- الإيميل والتليفون في صف واحد -->
+        <div class="form-group row">
+            <div>
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="example@xiano.com" required>
+            </div>
+            <div>
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" placeholder="+123 456 789" required>
+            </div>
+        </div>
+
+        <!-- اختيار الوظيفة -->
+        <div class="form-group">
+            <label for="position">Position You Are Applying For *</label>
+            <select id="position" name="position" required>
+                <option value="" disabled selected>Select a position</option>
+                <option value="frontend">Frontend Developer</option>
+                <option value="backend">Backend Developer</option>
+                <option value="cybersecurity">Cybersecurity Analyst</option>
+                <option value="cloud-engineer">Cloud Infrastructure Engineer</option>
+                <option value="it-consultant">IT Consultant</option>
+            </select>
+        </div>
+
+        <!-- لينك السيرة الذاتية أو لينكد إن -->
+        <div class="form-group">
+            <label for="linkedin">LinkedIn / Portfolio URL</label>
+            <input type="text" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+        </div>
+
+        <!-- رفع الـ CV -->
+        <div class="form-group">
+            <label>Upload Resume (CV) *</label>
+            <div class="file-upload">
+                <p>Drag and drop your file here or <span>Browse</span></p>
+                <p style="font-size: 11px; margin-top: 5px; color: #999;">Supported formats: PDF, DOCX (Max 5MB)</p>
+                <input type="file" id="resume" name="resume" accept=".pdf,.docx" required>
+            </div>
+        </div>
+
+        <!-- رسالة تغطية / نبذة -->
+        <div class="form-group">
+            <label for="message">Why Xiano? (Brief Cover Letter)</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us why you want to join Xiano..."></textarea>
+        </div>
+
+        <!-- زر الإرسال -->
+        <button type="submit" class="btn-submit">Submit Application</button>
+
+    </form>
+
+    <!-- الفوتر -->
+    <div class="footer">
+        &copy; 2026 Xiano IT Solutions. All Rights Reserved.
+    </div>
+</div>
+
+</body>
+</html>
